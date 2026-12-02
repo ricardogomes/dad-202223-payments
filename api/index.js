@@ -94,7 +94,7 @@ const validateRequestBody = (data) => {
 }
 
 const simulateValue = (data) => {
-  const num = data.value.toFixed(2)
+  const num = data.value
   switch (data.type) {
     case "MBWAY":
       return num <= 5
@@ -166,7 +166,7 @@ app.post("/api/payments", (req, res) => {
   res.send({
     status: "valid",
     message: "payment registered",
-    value: data.value.toFixed(2),
+    value: data.value,
   })
 })
 
@@ -186,7 +186,7 @@ app.post("/api/withdraws", (req, res) => {
   res.send({
     status: "valid",
     message: "withdraw registered",
-    value: data.value.toFixed(2),
+    value: data.value,
   })
 })
 
