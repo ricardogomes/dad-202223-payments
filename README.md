@@ -1,27 +1,37 @@
-# DAD 2022/23 Mock Payments API
+# DAD Mock Payments API
 
 ## Usage
 
-With this API we can POST a payment or a refund. Validation rules in the evaluation project statement
+With this API we can POST a payment or a withdrawal, applying validation rules specified on the 2026-27 DAD project statement.
 
-The API is deployed on [Vercel](vercel.com) at https://dad-202324-payments-api.vercel.app/
+The API is deployed on [Vercel](vercel.com) at https://dad-payments-api.vercel.app
 
 ```
-POST https://dad-202324-payments-api.vercel.app/api/payments
+POST https://dad-payments-api.vercel.app/api/payments
 
 {
-  "type": "mbway|paypal|visa",
-  "reference": 0000000000,
+  "type": "MBWAY|PAYPAL|IBAN|MB|VISA",
+  "reference": "915785345|john.doe@gmail.com|PT50123456781234567812349|45634-123456789|4321567812345678",
   "value": 10
 }
 ```
 
 ```
-POST https://dad-202324-payments-api.vercel.app/api/refunds
+POST https://dad-payments-api.vercel.app/api/withdraws
 
 {
-  "type": "mbway|paypal|visa",
-  "reference": 0000000000,
+  "type": "MBWAY|PAYPAL|IBAN|MB|VISA",
+  "reference": "915785345|john.doe@gmail.com|PT50123456781234567812349|45634-123456789|4321567812345678",
+  "value": 10
+}
+```
+
+
+Example of a payment or withdrawal request body:
+```
+{
+  "type": "MBWAY",
+  "reference": "915785345",
   "value": 10
 }
 ```
