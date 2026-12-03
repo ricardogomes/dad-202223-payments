@@ -35,3 +35,5 @@ Example of a payment or withdrawal request body:
   "value": 10
 }
 ```
+
+**NOTE** Value limits defined in the DAD project statement are relative to payments only. Withdraws have no limit, as they are not subject to the same constraints.

@@ -128,12 +128,19 @@ const simulateReference = (data) => {
   }
 }
 
-const simulateOperation = (data) => {
+const simulatePaymentOperation = (data) => {
   if (!simulateReference(data)) {
     return "payment reference not accepted"
   }
   if (!simulateValue(data)) {
     return "payment limit exceeded"
+  }
+  return ""
+}
+
+const simulateWithdrawOperation = (data) => {
+  if (!simulateReference(data)) {
+    return "withdraw reference not accepted"
   }
   return ""
 }
@@ -157,7 +164,7 @@ app.post("/api/payments", (req, res) => {
     res.status(422)
     return res.send({ status: "invalid request", message: msg })
   }
-  msg = simulateOperation(data)
+  msg = simulatePaymentOperation(data)
   if (msg) {
     res.status(422)
     return res.send({ status: "invalid operation", message: msg })
@@ -177,7 +184,7 @@ app.post("/api/withdraws", (req, res) => {
     res.status(422)
     return res.send({ status: "invalid request", message: msg })
   }
-  msg = simulateOperation(data)
+  msg = simulateWithdrawOperation(data)
   if (msg) {
     res.status(422)
     return res.send({ status: "invalid operation", message: msg })
